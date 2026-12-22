@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^(.*)$ https://pizza-delices.square.site/ [R=301,L]
