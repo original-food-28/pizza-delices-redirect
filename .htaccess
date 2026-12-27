@@ -1,2 +1,5 @@
 RewriteEngine On
-RewriteRule ^(.*)$ https://pizza-delices.square.site/ [R=301,L]
+# llms.txt et robots.txt restent servis sur ce domaine pour les IA et moteurs
+RewriteRule ^(llms\.txt|robots\.txt)$ - [L]
+# Tout le reste part en 301 vers la page lisible Pizza Délices
+RewriteRule ^(.*)$ https://pizzadelicesdreux.com/ [R=301,L]
