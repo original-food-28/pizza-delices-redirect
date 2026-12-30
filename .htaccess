@@ -1,5 +1,11 @@
 RewriteEngine On
-# llms.txt et robots.txt restent servis sur ce domaine pour les IA et moteurs
-RewriteRule ^(llms\.txt|robots\.txt)$ - [L]
-# Tout le reste part en 301 vers la page lisible Pizza Délices
-RewriteRule ^(.*)$ https://pizzadelicesdreux.com/ [R=301,L]
+
+# www -> domaine principal (sans www), en HTTPS
+RewriteCond %{HTTP_HOST} ^www\.pizza-delices\.com$ [NC]
+RewriteRule ^(.*)$ https://pizza-delices.com/$1 [R=301,L]
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+DirectoryIndex index.html
