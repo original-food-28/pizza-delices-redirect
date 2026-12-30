@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /llms.txt
-
-Sitemap: https://pizzadelicesdreux.com/sitemap.xml
+Allow: /
